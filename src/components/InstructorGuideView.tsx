@@ -103,14 +103,25 @@ export const InstructorGuideView: React.FC<InstructorGuideViewProps> = ({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="btn-primary no-print shrink-0"
-        >
-          <Printer className="w-5 h-5" />
-          <span>Print Instructor Guide</span>
-        </button>
+        <div className="flex flex-wrap gap-2.5 no-print shrink-0">
+          <a
+            href="./presentation.html"
+            target="_blank"
+            rel="noreferrer"
+            className="btn-warm no-underline"
+          >
+            <BookOpen className="w-5 h-5" />
+            <span>Open 10-Min Pitch Presentation</span>
+          </a>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="btn-primary"
+          >
+            <Printer className="w-5 h-5" />
+            <span>Print Instructor Guide</span>
+          </button>
+        </div>
       </div>
 
       {/* Live Demo Controls */}
