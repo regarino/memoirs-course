@@ -20,6 +20,13 @@
   - **Full Project Backup & Restore (`.json`)** including all uploaded photos and audio
 - **Instructor Companion Guide**: Built directly into the app (printable minute-by-minute 4-session pacing, pre-class checklist, troubleshooting cheatsheet, and one-click Sample Memoir loader for live demos).
 
+## Live Course Link (GitHub Pages)
+Once GitHub Pages is enabled for this repository (**Settings → Pages → Build and deployment → Source: GitHub Actions**), every push to `main` automatically builds and publishes the live course at:
+
+**https://regarino.github.io/memoirs-course/**
+
+Students and instructors can open that link in **Google Chrome** or **Microsoft Edge** on any computer or tablet — no accounts or installations needed. Each student's memoir drafts, timeline, photos, and voice recordings stay saved privately in their own browser.
+
 ## Running Locally
 ```bash
 npm install
@@ -27,7 +34,7 @@ npm run dev
 ```
 Then open the local URL shown in your terminal (typically `http://localhost:5173`) in Google Chrome or Microsoft Edge for full Voice-to-Text and Read-Aloud support.
 
-## Building for Static Hosting (Netlify, Vercel, GitHub Pages, etc.)
+## Building for Static Hosting (GitHub Pages, Netlify, Vercel, etc.)
 ```bash
 npm run build
 ```
