@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Living Pages — Session 1 Student Handout (Printable)</title>
+    <style>
+      :root {
+        --ink: #18201c;
+        --muted: #45524b;
+        --brand: #1f4d3f;
+        --warm: #a84826;
+        --soft-bg: #f5f2eb;
+        --sage-bg: #ebf3ee;
+        --warm-bg: #fdf1ea;
+        --border: #cfc6b6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px 16px 48px;
+        background: #ede9e0;
+        color: var(--ink);
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        font-size: 15.5px;
+        line-height: 1.5;
+      }
+
+      .print-bar {
+        max-width: 820px;
+        margin: 0 auto 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #ffffff;
+        border: 2px solid var(--brand);
+        border-radius: 12px;
+        padding: 12px 18px;
+      }
+
+      .print-btn {
+        background: var(--brand);
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .print-btn:hover {
+        background: #15362c;
+      }
+
+      .sheet {
+        max-width: 820px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 34px 40px;
+        border-radius: 12px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      header.doc-header {
+        border-bottom: 3px solid var(--brand);
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+      }
+
+      .kicker {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--brand);
+      }
+
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 27px;
+        margin: 4px 0 6px;
+        color: var(--ink);
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .url-banner {
+        margin-top: 14px;
+        background: var(--sage-bg);
+        border: 2px solid var(--brand);
+        border-radius: 10px;
+        padding: 11px 16px;
+        font-size: 16px;
+      }
+
+      .url-banner strong.url {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 17px;
+        color: var(--brand);
+      }
+
+      .section {
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--brand);
+        margin: 0 0 8px;
+      }
+
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: #ffffff;
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .step-num.warm {
+        background: var(--warm);
+      }
+
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .checklist li {
+        position: relative;
+        padding: 5px 0 5px 30px;
+      }
+
+      .checklist li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 9px;
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--ink);
+        border-radius: 3px;
+        background: #ffffff;
+      }
+
+      .btn-chip {
+        display: inline-block;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 1px 8px;
+        border-radius: 6px;
+        border: 1.5px solid var(--brand);
+        background: var(--sage-bg);
+        color: var(--brand);
+        white-space: nowrap;
+      }
+
+      .btn-chip.green {
+        background: var(--brand);
+        color: #ffffff;
+        border-color: var(--brand);
+      }
+
+      .btn-chip.orange {
+        background: var(--warm-bg);
+        color: var(--warm);
+        border-color: var(--warm);
+      }
+
+      .callout {
+        background: var(--soft-bg);
+        border-left: 5px solid var(--brand);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 10px 0 16px;
+        font-size: 14.5px;
+      }
+
+      .callout.warm {
+        background: var(--warm-bg);
+        border-left-color: var(--warm);
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 8px;
+      }
+
+      .mini-box {
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 14px;
+        background: #fafafa;
+      }
+
+      .mini-box h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        color: var(--brand);
+      }
+
+      .page-break {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 2px dashed var(--border);
+      }
+
+      .footer-note {
+        margin-top: 18px;
+        padding-top: 12px;
+        border-top: 2px solid var(--border);
+        font-size: 14px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      @media print {
+        @page {
+          size: letter portrait;
+          margin: 0.55in 0.6in;
+        }
+        body {
+          background: #ffffff;
+          padding: 0;
+          font-size: 13.5px;
+          line-height: 1.45;
+        }
+        .print-bar {
+          display: none !important;
+        }
+        .sheet {
+          max-width: none;
+          padding: 0;
+          box-shadow: none;
+          border-radius: 0;
+        }
+        .page-break {
+          page-break-before: always;
+          break-before: page;
+          border-top: none;
+          margin-top: 0;
+          padding-top: 0;
+        }
+        .btn-chip.green {
+          background: #e6efe9 !important;
+          color: #18201c !important;
+          border: 1.5px solid #18201c !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="print-bar">
+      <div>
+        <strong>Session 1 Student Handout (2 Pages — Front &amp; Back)</strong><br />
+        <span style="font-size: 13.5px; color: #45524b">
+          Click Print to print copies for today’s class or save as PDF.
+        </span>
+      </div>
+      <button type="button" class="print-btn" onclick="window.print()">
+        Print This Handout
+      </button>
+    </div>
+
+    <div class="sheet">
+      <!-- PAGE 1 -->
+      <header class="doc-header">
+        <div class="kicker">Living Pages · AI-Assisted Memoir Workshop</div>
+        <h1>Session 1 Quick-Start Guide: Sparks &amp; Your Life Timeline</h1>
+        <p class="subtitle">
+          Check off each box as you go. Everything saves automatically — you cannot break anything!
+        </p>
+        <div class="url-banner">
+          <strong>1. Open Google Chrome or Microsoft Edge</strong> and go to:<br />
+          <strong class="url">https://regarino.github.io/memoirs-course/</strong>
+        </div>
+      </header>
+
+      <div class="callout">
+        <strong>Skip the clutter on the Home Page!</strong> There are lots of buttons on the first
+        screen for later weeks. <strong>Today, ignore the side menu</strong> and simply follow the
+        green buttons below one step at a time.
+      </div>
+
+      <!-- STEP A: COMFORT & START -->
+      <section class="section">
+        <h2 class="section-title">
+          <span class="step-num">1</span>
+          Get Comfortable &amp; Jump Straight In (1 minute)
+        </h2>
+        <ul class="checklist">
+          <li>
+            <strong>Make the screen easy to read (optional):</strong> At the very top right, click
+            <span class="btn-chip">A+</span> or <span class="btn-chip">A++</span> for larger print,
+            or click <span class="btn-chip">High Contrast</span> for sharper text.
+          </li>
+          <li>
+            <strong>Start today’s lesson:</strong> In the green welcome box near the top of the
+            page, click the big green button:
+            <span class="btn-chip green">Begin Session 1, Step 1 &rarr;</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- STEP B: SESSION 1 STEP 1 -->
+      <section class="section">
+        <h2 class="section-title">
+          <span class="step-num">2</span>
+          Step 1.1: Quick 1-Minute Warm-Up (5 minutes)
+        </h2>
+        <ul class="checklist">
+          <li>
+            Read the short welcome note at the top (or click
+            <span class="btn-chip">Listen to Instructions</span> if you prefer to hear it read
+            aloud).
+          </li>
+          <li>
+            Scroll down to <strong>“Quick 1-Minute Warm-Up Check”</strong> and click
+            <span class="btn-chip">True</span> or <span class="btn-chip">False</span> on the 3 short
+            questions.
+          </li>
+          <li>
+            <em>(You do NOT need to touch “Choose AI Mode” or “Peek at Sample Memoir” right now.)</em>
+          </li>
+          <li>
+            Scroll to the bottom and click
+            <span class="btn-chip green">Mark Complete &amp; Next Step &rarr;</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- STEP C: SESSION 1 STEP 2 -->
+      <section class="section">
+        <h2 class="section-title">
+          <span class="step-num">3</span>
+          Step 1.2: Your Name, Audience &amp; Working Title (10 minutes)
+        </h2>
+        <ul class="checklist">
+          <li>
+            Type into the first 4 boxes:
+            <strong>Your Name</strong>, <strong>Birth Year or Decade</strong> (e.g., <em>1949</em>),
+            <strong>Hometown</strong>, and a temporary <strong>Working Memoir Title</strong>
+            (e.g., <em>Stories Worth Keeping</em> — you can change it later!).
+          </li>
+          <li>
+            Under <strong>“Who are you writing these stories for?”</strong>, click one of the
+            buttons (such as <span class="btn-chip">My children and grandchildren</span>).
+          </li>
+          <li>
+            In the bottom box, type 1–2 sentences about the kinds of stories you want to remember —
+            <strong>OR click <span class="btn-chip">Speak Answer</span></strong> and talk into your
+            microphone instead of typing!
+          </li>
+          <li>
+            Scroll to the bottom and click
+            <span class="btn-chip green">Mark Complete &amp; Next Step &rarr;</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- PAGE 2 -->
+      <div class="page-break">
+        <!-- STEP D: SESSION 1 STEP 3 -->
+        <section class="section">
+          <h2 class="section-title">
+            <span class="step-num">4</span>
+            Step 1.3: Build Your Life Timeline (20–25 minutes — Main Activity!)
+          </h2>
+          <p style="margin: 0 0 8px">
+            <strong>Today’s Goal:</strong> Add <strong>3 to 5 favorite memories</strong> across
+            your life. Just a few words per memory is plenty — you will write the full stories in
+            Session 2!
+          </p>
+          <ul class="checklist">
+            <li>
+              <strong>Need an idea?</strong> Click any of the starter buttons near the top (like
+              <span class="btn-chip">+ The house or neighborhood I grew up in</span> or
+              <span class="btn-chip">+ My very first job or paycheck</span>).
+            </li>
+            <li>
+              Fill in <strong>Approximate Year</strong> (guesses like <em>“Late 1960s”</em> are
+              great!), choose a <strong>Life Era</strong>, and type a
+              <strong>Short Memory Title</strong>.
+            </li>
+            <li>
+              <em>Optional:</em> Add <strong>Where</strong>, <strong>Who was there</strong>, and a
+              quick reminder phrase (or click <span class="btn-chip">Speak Note</span>).
+            </li>
+            <li>
+              Click the green button:
+              <span class="btn-chip green">+ Add Milestone to My Timeline</span>
+            </li>
+            <li>
+              Repeat until you have <strong>3 to 5 milestones</strong> listed below the form!
+            </li>
+            <li>
+              Look at your list under <strong>“Your Life Timeline.”</strong> Make sure your favorite
+              2 or 3 stories show the orange
+              <span class="btn-chip orange">&#9733; Anchor Story</span> button (click
+              <span class="btn-chip">Star Story</span> on any favorite).
+            </li>
+            <li>
+              Scroll to the bottom and click
+              <span class="btn-chip green">Mark Complete &amp; Next Step &rarr;</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- STEP E: SESSION 1 STEP 4 -->
+        <section class="section">
+          <h2 class="section-title">
+            <span class="step-num">5</span>
+            Step 1.4: AI Memory Sparks (10 minutes)
+          </h2>
+          <ul class="checklist">
+            <li>
+              Click the button near the top:
+              <span class="btn-chip">Load 8 Instant Curated Memory Questions</span>
+            </li>
+            <li>
+              <em>(Optional bonus for ChatGPT/Gemini users:</em> Inside the green box, click
+              <span class="btn-chip green">Copy Prompt</span>, paste it into your own ChatGPT or
+              Gemini tab, then paste AI’s questions into the box at the bottom and click
+              <span class="btn-chip orange">Save These Questions Below</span>.)
+            </li>
+            <li>
+              Read the questions that appear below. Whenever one sparks a real memory, click
+              <span class="btn-chip green">+ Add to Timeline</span> next to it!
+            </li>
+            <li>
+              Click <span class="btn-chip green">Mark Complete &amp; Next Step &rarr;</span> —
+              <strong>Congratulations, you finished Session 1!</strong>
+            </li>
+          </ul>
+        </section>
+
+        <!-- STEP F: SAVE BEFORE LEAVING -->
+        <section class="section">
+          <h2 class="section-title">
+            <span class="step-num warm">6</span>
+            Before You Close Your Computer Today (1 minute)
+          </h2>
+          <div class="callout warm" style="margin-top: 4px">
+            Look at the top left of the screen for <strong>“&#10003; Saved on this device.”</strong>
+            If you are on your <strong>own personal laptop</strong>, your work will still be waiting
+            for you next session automatically!
+          </div>
+          <ul class="checklist">
+            <li>
+              <strong>If you are on a shared/lab computer (or want an extra safety copy):</strong>
+              Click <span class="btn-chip green">Backup / Export</span> at the very top right, then
+              click <span class="btn-chip green">Full Project Backup (.json)</span>. Save that file
+              to a thumb drive or email it to yourself.
+            </li>
+          </ul>
+        </section>
+
+        <!-- QUICK HELP + NEXT SESSION -->
+        <div class="two-col">
+          <div class="mini-box">
+            <h3>Quick Help if You Get Lost</h3>
+            <p style="margin: 0; font-size: 13.5px">
+              &bull; <strong>Can’t see the microphone working?</strong> Allow microphone access if
+              Chrome asks, or simply type.<br />
+              &bull; <strong>Lost your place?</strong> Look at the left menu under
+              <em>Session 1: Sparks &amp; Life Timeline</em> and click Step <strong>1.1</strong>,
+              <strong>1.2</strong>, <strong>1.3</strong>, or <strong>1.4</strong>.
+            </p>
+          </div>
+          <div class="mini-box">
+            <h3>For Next Time (Session 2)</h3>
+            <p style="margin: 0; font-size: 13.5px">
+              No writing homework required! Next time, you will pick one starred
+              <strong>Anchor Story</strong> and let the AI Biographer interview you while you
+              <em>talk</em> or type your very first chapter.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span><strong>Course Link:</strong> https://regarino.github.io/memoirs-course/</span>
+          <span><strong>Living Pages</strong> · Session 1 Handout</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
