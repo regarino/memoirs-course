@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Living Pages — 10-Minute Course Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #f9f5ee;
+        --bg-card: #ffffff;
+        --bg-soft: #f1ebe0;
+        --bg-sage: #e6efe9;
+        --bg-warm: #faece3;
+        --ink: #1d2320;
+        --ink-muted: #4b5852;
+        --brand: #245143;
+        --brand-dark: #193b30;
+        --warm: #b25432;
+        --border: #dfd6c7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: var(--bg-page);
+        color: var(--ink);
+        font-family: "Atkinson Hyperlegible", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: "Lora", Georgia, serif;
+        letter-spacing: -0.015em;
+      }
+
+      .deck-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Top subtle progress strip */
+      .progress-track {
+        height: 6px;
+        background: var(--border);
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--brand);
+        transition: width 260ms ease;
+      }
+
+      /* Main slide stage */
+      .stage {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 40px 18px;
+        overflow-y: auto;
+      }
+
+      .slide {
+        display: none;
+        width: 100%;
+        max-width: 1120px;
+        background: var(--bg-card);
+        border: 2px solid var(--border);
+        border-radius: 24px;
+        padding: 48px 56px;
+        box-shadow: 0 14px 40px rgba(29, 35, 32, 0.07);
+        animation: fadeIn 220ms ease;
+      }
+
+      .slide.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .kicker {
+        display: inline-block;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #ffffff;
+        background: var(--brand);
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+      }
+
+      .kicker.warm {
+        background: var(--warm);
+      }
+
+      .slide h1 {
+        font-size: clamp(2.1rem, 4.1vw, 3.4rem);
+        line-height: 1.15;
+        margin: 0 0 18px 0;
+        color: var(--ink);
+      }
+
+      .slide h2 {
+        font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+        line-height: 1.2;
+        margin: 0 0 16px 0;
+        color: var(--ink);
+      }
+
+      .lead {
+        font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+        color: var(--ink-muted);
+        margin: 0 0 26px 0;
+        max-width: 860px;
+      }
+
+      .quote-callout {
+        background: var(--bg-sage);
+        border-left: 6px solid var(--brand);
+        border-radius: 14px;
+        padding: 22px 26px;
+        font-family: "Lora", Georgia, serif;
+        font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+        font-style: italic;
+        color: var(--ink);
+        margin: 22px 0;
+      }
+
+      .warm-callout {
+        background: var(--bg-warm);
+        border-left: 6px solid var(--warm);
+        border-radius: 14px;
+        padding: 20px 24px;
+        font-size: 1.15rem;
+        margin-top: 22px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 18px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .tile {
+        background: var(--bg-soft);
+        border: 1.5px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 22px;
+      }
+
+      .tile.sage {
+        background: var(--bg-sage);
+        border-color: #bfd4c7;
+      }
+
+      .tile.warm {
+        background: var(--bg-warm);
+        border-color: #e9c4b4;
+      }
+
+      .tile h3 {
+        margin: 0 0 8px 0;
+        font-size: 1.25rem;
+        color: var(--brand);
+      }
+
+      .tile.warm h3 {
+        color: var(--warm);
+      }
+
+      .tile p {
+        margin: 0;
+        font-size: 1.04rem;
+        color: var(--ink);
+      }
+
+      .session-num {
+        display: inline-block;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #ffffff;
+        background: var(--brand);
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .big-list {
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 0 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .big-list li {
+        font-size: 1.18rem;
+        padding: 14px 18px;
+        background: var(--bg-soft);
+        border-radius: 12px;
+        border: 1.5px solid var(--border);
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .badge-dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .badge-dot.warm {
+        background: var(--warm);
+      }
+
+      .hero-slide {
+        background: linear-gradient(135deg, #245143 0%, #1b3f34 100%);
+        color: #ffffff;
+        border-color: #193b30;
+      }
+
+      .hero-slide h1,
+      .hero-slide .lead {
+        color: #ffffff;
+      }
+
+      .hero-slide .lead {
+        opacity: 0.92;
+      }
+
+      .hero-slide .quote-callout {
+        background: rgba(255, 255, 255, 0.12);
+        border-left-color: #f4b896;
+        color: #ffffff;
+      }
+
+      .cta-link {
+        display: inline-block;
+        background: var(--warm);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-decoration: none;
+        padding: 14px 26px;
+        border-radius: 12px;
+        margin-top: 10px;
+      }
+
+      .cta-link:hover {
+        background: #944225;
+      }
+
+      /* Speaker notes panel */
+      .notes-panel {
+        display: none;
+        background: #1f2622;
+        color: #f5f2eb;
+        padding: 16px 32px;
+        border-top: 3px solid var(--warm);
+        max-height: 220px;
+        overflow-y: auto;
+        flex-shrink: 0;
+      }
+
+      .notes-panel.open {
+        display: block;
+      }
+
+      .notes-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #f4b896;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .notes-body {
+        font-size: 1.02rem;
+        line-height: 1.55;
+        max-width: 1120px;
+      }
+
+      /* Bottom presenter toolbar */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 28px;
+        background: var(--bg-card);
+        border-top: 2px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .toolbar-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      button {
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.96rem;
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 2px solid var(--border);
+        background: var(--bg-card);
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      button:hover:not(:disabled) {
+        border-color: var(--brand);
+        background: var(--bg-soft);
+      }
+
+      button.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #ffffff;
+      }
+
+      button.primary:hover:not(:disabled) {
+        background: var(--brand-dark);
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .slide-counter {
+        font-weight: 700;
+        color: var(--ink-muted);
+        min-width: 125px;
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
+        .stage {
+          padding: 16px;
+        }
+        .slide {
+          padding: 28px 24px;
+        }
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Print all slides cleanly as an instructor handout */
+      @media print {
+        .deck-shell {
+          height: auto;
+          overflow: visible;
+        }
+        .progress-track,
+        .toolbar,
+        .notes-panel {
+          display: none !important;
+        }
+        .stage {
+          display: block;
+          padding: 0;
+          overflow: visible;
+        }
+        .slide {
+          display: block !important;
+          box-shadow: none;
+          page-break-after: always;
+          margin-bottom: 24px;
+          border: 1.5px solid #bbb;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="deck-shell">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <main class="stage">
+        <!-- SLIDE 1 -->
+        <section
+          class="slide hero-slide active"
+          data-time="0:00 – 1:00"
+          data-notes="Start with a warm pause and ask the room this question out loud: 'Think of one story about your parents or grandparents that you wish someone had written down.' Let 2–3 people smile or nod. Then say: 'You hold a library of memories your family cannot Google. Over just 4 relaxed sessions, Living Pages helps you capture those stories—in your own voice—with a little gentle help from AI.'"
+        >
+          <span class="kicker warm">Living Pages · 4-Session Workshop</span>
+          <h1>Your Stories Deserve to Be Kept</h1>
+          <p class="lead">
+            How to create a heartfelt, illustrated family memoir in just four relaxed sessions —
+            using AI as your friendly biographer (without losing your voice).
+          </p>
+          <div class="quote-callout">
+            “Think of one story about your parents or grandparents that you wish someone had written
+            down. Now imagine giving that gift to the people who love you.”
+          </div>
+          <p style="margin: 20px 0 0; opacity: 0.9; font-size: 1.05rem">
+            No writing experience required &nbsp;&bull;&nbsp; No complicated accounts &nbsp;&bull;&nbsp;
+            Speak or type at your own pace
+          </p>
+        </section>
+
+        <!-- SLIDE 2 -->
+        <section
+          class="slide"
+          data-time="1:00 – 2:00"
+          data-notes="Validate why almost everyone wants to write a memoir, yet 95% never start. Point to each tile briefly: staring at a blank white page is intimidating; typing hurts hands or takes forever; photos sit in shoeboxes or phones with no names on the back. Say: 'This workshop was built specifically to remove every one of those roadblocks.'"
+        >
+          <span class="kicker">Why Most Memoirs Never Get Started</span>
+          <h2>You Don’t Lack Stories — You Just Need an Easier Way to Capture Them</h2>
+          <div class="grid-2">
+            <div class="tile warm">
+              <h3>“Where on earth do I start?”</h3>
+              <p>
+                Trying to write your whole life from day one feels overwhelming. A blank page can
+                freeze even experienced writers.
+              </p>
+            </div>
+            <div class="tile warm">
+              <h3>“I’m not a writer—and typing is tedious.”</h3>
+              <p>
+                Most of us tell wonderful stories over coffee, yet freeze up the moment we sit in
+                front of a keyboard.
+              </p>
+            </div>
+            <div class="tile warm">
+              <h3>“My photos are scattered everywhere.”</h3>
+              <p>
+                Precious pictures and recipes lose their meaning when nobody remembers who is in
+                them or the story behind them.
+              </p>
+            </div>
+            <div class="tile sage">
+              <h3>Our Solution: Living Pages</h3>
+              <p>
+                A step-by-step interactive workshop that interviews you, lets you <strong>speak</strong>
+                your stories, organizes your photos, and turns everything into a finished book.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 3 -->
+        <section
+          class="slide"
+          data-time="2:00 – 3:15"
+          data-notes="This is the single most important reassurance for seniors who have tried AI a little bit. Emphasize the Golden Rule: 'AI NEVER invents your memories. Think of AI like a warm, patient biographer sitting across your kitchen table with a notepad—asking curious questions, helping organize your spoken thoughts, and catching typos while keeping YOUR words and YOUR truth.'"
+        >
+          <span class="kicker">The Golden Rule of AI Memoir Writing</span>
+          <h2>You Hold the Memories. AI Simply Helps Carry the Pen.</h2>
+          <p class="lead">
+            Many people worry AI will sound robotic or make things up. In Living Pages, you stay 100%
+            in the driver’s seat.
+          </p>
+          <div class="grid-3">
+            <div class="tile sage">
+              <h3>1. Memory Sparker</h3>
+              <p>
+                AI asks era-specific questions tailored to your hometown and decade to awaken vivid
+                memories you haven’t thought of in years.
+              </p>
+            </div>
+            <div class="tile sage">
+              <h3>2. Gentle Interviewer</h3>
+              <p>
+                Instead of facing a blank page, AI asks one friendly question at a time—and weaves
+                your true spoken answers into a first draft.
+              </p>
+            </div>
+            <div class="tile sage">
+              <h3>3. Respectful Coach</h3>
+              <p>
+                You teach AI your natural tone (warm, witty, plainspoken, or reflective). You always
+                review and approve every single word.
+              </p>
+            </div>
+          </div>
+          <div class="warm-callout">
+            <strong>Works with what you already use:</strong> Connect an optional AI key directly in
+            the app <em>OR</em> use our one-click Copy-and-Paste prompts with your own free ChatGPT,
+            Gemini, or Claude account!
+          </div>
+        </section>
+
+        <!-- SLIDE 4 -->
+        <section
+          class="slide"
+          data-time="3:15 – 4:45"
+          data-notes="Walk quickly through the 6 concrete superpowers of the app. Emphasize two crowd-favorites: #1 Speak Instead of Typing (people visibly relax when they hear they can just talk!) and #4 Voice Keepsakes (imagine your grandkids clicking play 20 years from now to hear your actual voice and laugh!)."
+        >
+          <span class="kicker">Inside the App</span>
+          <h2>What Living Pages Lets You Do</h2>
+          <div class="grid-3">
+            <div class="tile">
+              <h3>Speak Your Stories</h3>
+              <p>
+                Built-in <strong>Voice-to-Text dictation</strong> turns your natural spoken words
+                into text—just like chatting with a friend.
+              </p>
+            </div>
+            <div class="tile">
+              <h3>AI Biographer Chat</h3>
+              <p>
+                Answer 4–5 gentle follow-up questions about a milestone, then turn your conversation
+                into a readable first-draft chapter.
+              </p>
+            </div>
+            <div class="tile">
+              <h3>Keepsake Vault</h3>
+              <p>
+                Upload family <strong>photos, scanned letters, recipes</strong>, and even record
+                short <strong>voice keepsakes</strong> right in the app.
+              </p>
+            </div>
+            <div class="tile">
+              <h3>Photo Storytelling</h3>
+              <p>
+                Pick an old photograph and let AI help write warm captions and ask memory-sparking
+                questions about that day.
+              </p>
+            </div>
+            <div class="tile">
+              <h3>Listen &amp; Polish</h3>
+              <p>
+                Click <strong>Read Aloud</strong> to hear your chapters read back to you—the easiest
+                way to spot typos and check flow.
+              </p>
+            </div>
+            <div class="tile sage">
+              <h3>Instant Book Layout</h3>
+              <p>
+                Design a cover, add a dedication, and preview a beautifully formatted book ready to
+                print, email, or save forever.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 5 -->
+        <section
+          class="slide"
+          data-time="4:45 – 6:15"
+          data-notes="Explain how manageable the 4-session pace is: 'Notice we don't try to write 300 pages in a weekend. Each session takes 60 to 90 minutes, breaks into 4 tiny bite-sized steps, and is completely self-guided—so if you miss a day or want to work from your sofa on Sunday morning, the course walks right beside you.'"
+        >
+          <span class="kicker">How We Create Your Memoir Together</span>
+          <h2>Four Relaxed, Step-by-Step Sessions</h2>
+          <div class="grid-4">
+            <div class="tile">
+              <span class="session-num">Session 1</span>
+              <h3>Sparks &amp; Timeline</h3>
+              <p>
+                Pick who you’re writing for, map 4–6 meaningful life milestones, and use AI Memory
+                Sparks to unlock forgotten moments.
+              </p>
+            </div>
+            <div class="tile">
+              <span class="session-num">Session 2</span>
+              <h3>AI Storytelling</h3>
+              <p>
+                Teach AI your natural voice, talk through a memory with the AI Biographer, and turn
+                spoken notes into real chapters.
+              </p>
+            </div>
+            <div class="tile">
+              <span class="session-num">Session 3</span>
+              <h3>Photos &amp; Polish</h3>
+              <p>
+                Upload photos, letters, and voice notes into your Keepsake Vault, place them in
+                chapters, and listen aloud to refine.
+              </p>
+            </div>
+            <div class="tile sage">
+              <span class="session-num" style="background: var(--warm)">Session 4</span>
+              <h3>Design &amp; Print</h3>
+              <p>
+                Choose your book cover and dedication, preview your typeset memoir, print/save as
+                PDF, and share with loved ones!
+              </p>
+            </div>
+          </div>
+          <div class="quote-callout" style="margin-top: 24px">
+            Every step includes plain-English guidance, a “Listen to Instructions” button, and
+            automatic saving—so you can move at your own pace anytime.
+          </div>
+        </section>
+
+        <!-- SLIDE 6 -->
+        <section
+          class="slide"
+          data-time="6:15 – 7:15"
+          data-notes="Seniors care deeply about two things: 'Will I be able to read the screen?' and 'Is my private family history safe?' Reassure them clearly: there are zero logins or passwords to forget, zero cloud spying—everything lives privately on their own device—and one-click Large Text, High Contrast, and Audio Read-Aloud are always at the top of the screen."
+        >
+          <span class="kicker">Built for Comfort, Independence &amp; Privacy</span>
+          <h2>Technology That Adapts to You — Not the Other Way Around</h2>
+          <ul class="big-list">
+            <li>
+              <span class="badge-dot">1</span>
+              <div>
+                <strong>100% Private on Your Device:</strong> No accounts, no passwords to forget,
+                and your family stories and photos never get posted online.
+              </div>
+            </li>
+            <li>
+              <span class="badge-dot">2</span>
+              <div>
+                <strong>Easy on the Eyes &amp; Ears:</strong> One-click <strong>A+ / A++</strong>
+                extra-large text, <strong>High Contrast</strong> mode, and built-in
+                <strong>Read Aloud</strong> at normal or relaxed speed.
+              </div>
+            </li>
+            <li>
+              <span class="badge-dot">3</span>
+              <div>
+                <strong>Zero Fear of Losing Work:</strong> Everything saves automatically as you
+                type or speak, plus one-click Backup files you can save to a thumb drive.
+              </div>
+            </li>
+            <li>
+              <span class="badge-dot warm">4</span>
+              <div>
+                <strong>Truly Self-Guided:</strong> Clear “Next Step” buttons and gentle built-in
+                tips mean you can work happily in class <em>or</em> independently at home.
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- SLIDE 7 -->
+        <section
+          class="slide"
+          data-time="7:15 – 8:15"
+          data-notes="Paint a tangible picture of the finish line! People sign up when they can picture holding the finished book or emailing it to their grandkids. Mention: 'You can even take the PDF straight to a local print shop and have 5 softcover copies printed for holidays or birthdays.'"
+        >
+          <span class="kicker warm">Your Lasting Family Heirloom</span>
+          <h2>What You Will Walk Away With After Session 4</h2>
+          <div class="grid-2">
+            <div class="tile sage">
+              <h3>Printable Memoir Book (PDF)</h3>
+              <p>
+                A handsome typeset book with your custom cover, dedication, Table of Contents,
+                timeline, chapters, and captioned family photos—ready for home printing or a copy
+                shop.
+              </p>
+            </div>
+            <div class="tile sage">
+              <h3>Shareable Digital Keepsake (.html)</h3>
+              <p>
+                A single, self-contained digital book file you can email to children and
+                grandchildren—opens beautifully on any phone, tablet, or computer.
+              </p>
+            </div>
+            <div class="tile">
+              <h3>Editable Word Document (.doc)</h3>
+              <p>
+                Opens right in Microsoft Word, Apple Pages, or Google Docs if you ever want to keep
+                expanding your book in the years ahead.
+              </p>
+            </div>
+            <div class="tile">
+              <h3>Permanent Backup File (.json)</h3>
+              <p>
+                Contains every chapter, photo, and voice recording so you own your work forever and
+                can move it safely to any new computer.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 8 -->
+        <section
+          class="slide"
+          data-time="8:15 – 9:15"
+          data-notes="LIVE PEEK (60 seconds!): Click the orange button on this slide to open Living Pages in the next tab. Click 'Explore a Sample Finished Memoir' (Maggie Holloway's sample), briefly show the Keepsake Vault and Book Preview & Print, and show how clicking A+ makes the screen huge and effortless to read. Then flip right back to Slide 9 for sign-ups!"
+        >
+          <span class="kicker">60-Second Live Peek</span>
+          <h2>Let’s Take a Quick Look Inside Living Pages</h2>
+          <p class="lead">
+            Let’s peek at a sample memoir — <em>“Apricot Jam &amp; Gravel Roads”</em> — to see how a
+            few spoken memories and three photos transform into a finished book.
+          </p>
+          <div class="grid-3">
+            <div class="tile">
+              <h3>1. Home &amp; Large Text</h3>
+              <p>Watch how the top bar adjusts text size and contrast in one click.</p>
+            </div>
+            <div class="tile">
+              <h3>2. Keepsake Vault</h3>
+              <p>See photos organized with years, people, captions, and chapter placement.</p>
+            </div>
+            <div class="tile sage">
+              <h3>3. Live Book Preview</h3>
+              <p>Flip through the finished cover, Table of Contents, and illustrated chapters!</p>
+            </div>
+          </div>
+          <div style="margin-top: 26px">
+            <a href="./" target="_blank" rel="noreferrer" class="cta-link">
+              Open Living Pages Live Demo &rarr;
+            </a>
+          </div>
+        </section>
+
+        <!-- SLIDE 9 -->
+        <section
+          class="slide hero-slide"
+          data-time="9:15 – 10:00"
+          data-notes="Close warmly and clearly! Tell them exactly how to sign up right now (sign-up sheet at the back / online link / raise a hand). Remind them: 'You don't need to prepare a single page before Session 1—just bring yourself and one favorite memory.' Invite 1–2 quick questions."
+        >
+          <span class="kicker warm">Join Us Today</span>
+          <h1>Give Your Family a Gift Only You Can Write</h1>
+          <p class="lead">
+            Sign up today for our 4-Session <strong>Living Pages</strong> Memoir Workshop.
+          </p>
+          <div class="grid-2" style="margin-top: 18px">
+            <div
+              class="tile"
+              style="background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.25); color: #fff"
+            >
+              <h3 style="color: #f4b896">What to Bring to Session 1</h3>
+              <p style="color: #fff">
+                Just yourself, a laptop or tablet (or use a lab computer), and
+                <strong>one memory you’d love to preserve</strong>. No writing homework beforehand!
+              </p>
+            </div>
+            <div
+              class="tile"
+              style="background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.25); color: #fff"
+            >
+              <h3 style="color: #f4b896">Course Web Address</h3>
+              <p style="color: #fff; word-break: break-word">
+                <strong>https://regarino.github.io/memoirs-course/</strong><br />
+                Works in Chrome or Edge — free &amp; private on your device.
+              </p>
+            </div>
+          </div>
+          <div class="quote-callout" style="margin-top: 24px">
+            “Everyone has a story worth keeping. Let’s put yours on living pages — starting today.”
+          </div>
+        </section>
+      </main>
+
+      <!-- Toggleable Presenter Speaker Notes -->
+      <aside class="notes-panel" id="notesPanel" aria-label="Presenter Speaker Notes">
+        <div class="notes-header">
+          <span>Presenter Speaker Notes</span>
+          <span id="timeBadge">0:00 – 1:00</span>
+        </div>
+        <div class="notes-body" id="notesBody"></div>
+      </aside>
+
+      <!-- Presenter Controls -->
+      <footer class="toolbar">
+        <div class="toolbar-group">
+          <button type="button" id="prevBtn">&larr; Previous</button>
+          <span class="slide-counter" id="slideCounter">Slide 1 of 9</span>
+          <button type="button" id="nextBtn" class="primary">Next &rarr;</button>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" id="notesBtn" title="Toggle speaker notes (N key)">
+            Speaker Notes (N)
+          </button>
+          <button type="button" id="fullBtn" title="Toggle Fullscreen (F key)">
+            Fullscreen (F)
+          </button>
+          <button type="button" id="printBtn" title="Print all slides as a handout">
+            Print Handout
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const progressFill = document.getElementById('progressFill');
+      const slideCounter = document.getElementById('slideCounter');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const notesPanel = document.getElementById('notesPanel');
+      const notesBody = document.getElementById('notesBody');
+      const timeBadge = document.getElementById('timeBadge');
+      const notesBtn = document.getElementById('notesBtn');
+      const fullBtn = document.getElementById('fullBtn');
+      const printBtn = document.getElementById('printBtn');
+
+      let current = 0;
+
+      function render() {
+        slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+        const activeSlide = slides[current];
+        const pct = ((current + 1) / slides.length) * 100;
+        progressFill.style.width = pct + '%';
+        slideCounter.textContent = `Slide ${current + 1} of ${slides.length}`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        notesBody.textContent = activeSlide.dataset.notes || '';
+        timeBadge.textContent = `Suggested Time: ${activeSlide.dataset.time || ''}`;
+      }
+
+      function next() {
+        if (current < slides.length - 1) {
+          current++;
+          render();
+        }
+      }
+
+      function prev() {
+        if (current > 0) {
+          current--;
+          render();
+        }
+      }
+
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+      notesBtn.addEventListener('click', () => notesPanel.classList.toggle('open'));
+      printBtn.addEventListener('click', () => window.print());
+      fullBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          next();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prev();
+        } else if (e.key.toLowerCase() === 'n') {
+          notesPanel.classList.toggle('open');
+        } else if (e.key.toLowerCase() === 'f') {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.();
+          } else {
+            document.exitFullscreen?.();
+          }
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>
