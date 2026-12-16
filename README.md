@@ -19,6 +19,7 @@
   - **Standalone Digital Keepsake Book (`.html`)** easy to email to family
   - **Full Project Backup & Restore (`.json`)** including all uploaded photos and audio
 - **Instructor Companion Guide**: Built directly into the app (printable minute-by-minute 4-session pacing, pre-class checklist, troubleshooting cheatsheet, and one-click Sample Memoir loader for live demos).
+- **Marketing Materials & Printables**: Open the app cover, landing page, and square ad from the home screen or course menu. Each can be printed or saved as a PDF, and downloaded as a standalone HTML file.
 
 ## Live Course Link (GitHub Pages)
 Once GitHub Pages is enabled for this repository (**Settings → Pages → Build and deployment → Source: GitHub Actions**), every push to `main` automatically builds and publishes the live course at:

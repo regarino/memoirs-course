@@ -8,6 +8,7 @@ import {
   Printer,
   Sparkles,
   GraduationCap,
+  Megaphone,
 } from 'lucide-react';
 import { COURSE_SESSIONS, LESSON_STEPS } from '../data/curriculum';
 import { ActiveView, KeepsakeItem, MemoirProject } from '../types/memoir';
@@ -112,7 +113,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* Quick Jump Workspace Studios */}
-      <section className="grid sm:grid-cols-3 gap-4">
+      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <button
           type="button"
           onClick={() => onNavigate({ type: 'chapters' })}
@@ -170,6 +171,26 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="text-xl font-bold">Book Preview & Print</div>
           <p className="text-sm m-0" style={{ color: 'var(--ink-secondary)' }}>
             See your formatted memoir book and print or save a copy for family.
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate({ type: 'marketing' })}
+          className="card-surface p-5 text-left cursor-pointer hover:border-[#245143] transition-colors space-y-2"
+        >
+          <div className="flex items-center justify-between">
+            <Megaphone className="w-7 h-7" style={{ color: 'var(--brand-warm)' }} />
+            <span
+              className="text-sm font-bold px-2.5 py-0.5 rounded-full"
+              style={{ backgroundColor: 'var(--bg-subtle)' }}
+            >
+              3 printables
+            </span>
+          </div>
+          <div className="text-xl font-bold">Marketing Materials</div>
+          <p className="text-sm m-0" style={{ color: 'var(--ink-secondary)' }}>
+            Open, print, or download the app cover, landing page, and ad.
           </p>
         </button>
       </section>
