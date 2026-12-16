@@ -10,6 +10,7 @@ import {
   HelpCircle,
   Home,
   Menu,
+  Megaphone,
   PenTool,
   Printer,
   Settings,
@@ -62,6 +63,7 @@ import { AISetupModal } from './components/AISetupModal';
 import { BackupModal } from './components/BackupModal';
 import { HomeView } from './components/HomeView';
 import { InstructorGuideView } from './components/InstructorGuideView';
+import { MarketingMaterialsView } from './components/MarketingMaterialsView';
 import {
   MemorySparksStudio,
   ProfileFocusStudio,
@@ -687,6 +689,22 @@ export function App() {
           <span>Instructor Companion Guide</span>
         </button>
       </div>
+
+      <button
+        type="button"
+        onClick={() => navigate({ type: 'marketing' })}
+        className="w-full text-left px-3.5 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2.5 cursor-pointer border"
+        style={{
+          backgroundColor:
+            activeView.type === 'marketing' ? 'var(--bg-accent-soft)' : 'var(--bg-surface)',
+          borderColor:
+            activeView.type === 'marketing' ? 'var(--brand-primary)' : 'var(--border-color)',
+          color: 'var(--ink-primary)',
+        }}
+      >
+        <Megaphone className="w-5 h-5 shrink-0" style={{ color: 'var(--brand-primary)' }} />
+        <span>Marketing Materials & Printables</span>
+      </button>
     </div>
   );
 
@@ -939,6 +957,8 @@ export function App() {
               onLoadSample={handleLoadSample}
               onResetEmpty={handleResetEmpty}
             />
+          ) : activeView.type === 'marketing' ? (
+            <MarketingMaterialsView />
           ) : (
             (() => {
               const step = getStepById(activeView.stepId);

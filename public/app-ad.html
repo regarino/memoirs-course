@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Promotional ad for the Living Pages memoir workshop." />
+    <title>Living Pages — Stories Worth Keeping</title>
+    <style>
+      :root {
+        --green: #174f42;
+        --gold: #f2bf4b;
+        --cream: #fff8e9;
+        --coral: #b9412c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 24px;
+        color: #20342e;
+        background: #e8eee8;
+        font-family: "Segoe UI", Arial, sans-serif;
+        line-height: 1.45;
+      }
+      .toolbar {
+        max-width: 8.5in;
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border: 1px solid #c5d3c9;
+        border-radius: 12px;
+        background: white;
+      }
+      button {
+        min-height: 44px;
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--green);
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ad {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: min(100%, 7.5in);
+        aspect-ratio: 1;
+        margin: 26px auto;
+        padding: clamp(24px, 6vw, 48px);
+        overflow: hidden;
+        border-radius: 24px;
+        color: white;
+        background: var(--green);
+        box-shadow: 0 10px 30px #102e2226;
+      }
+      .ad:before {
+        content: "";
+        position: absolute;
+        width: 58%;
+        aspect-ratio: 1;
+        right: -15%;
+        top: 23%;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+      .ad:after {
+        content: "Stories worth keeping";
+        position: absolute;
+        z-index: 1;
+        top: 43%;
+        right: 6%;
+        display: grid;
+        place-items: center;
+        width: 25%;
+        aspect-ratio: .75;
+        padding: 10px;
+        transform: rotate(7deg);
+        border: 6px solid var(--cream);
+        border-radius: 4px 12px 12px 4px;
+        background: var(--gold);
+        color: var(--green);
+        text-align: center;
+        font: 700 clamp(14px, 2.5vw, 22px)/1.05 Georgia, "Times New Roman", serif;
+        box-shadow: 7px 8px 0 #102e2228;
+      }
+      .content, .bottom { position: relative; z-index: 2; }
+      .eyebrow {
+        color: #ffe09a;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+      }
+      h1 {
+        max-width: 5.4in;
+        margin: 18px 0 12px;
+        font: 700 clamp(36px, 6vw, 60px)/1.02 Georgia, "Times New Roman", serif;
+      }
+      .content p { max-width: 4.5in; color: #f1f7f2; font-size: clamp(16px, 2.4vw, 21px); }
+      .bottom {
+        display: grid;
+        justify-items: start;
+        gap: 10px;
+      }
+      .cta {
+        display: inline-block;
+        padding: 12px 17px;
+        border-radius: 9px;
+        background: white;
+        color: var(--green);
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .url { color: white; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+      @media print {
+        @page { size: letter portrait; margin: .55in; }
+        body { padding: 0; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .toolbar { display: none; }
+        .ad { width: 7in; margin: 0 auto; border-radius: 0; box-shadow: none; }
+      }
+      @media (max-width: 600px) {
+        body { padding: 12px; }
+        .toolbar { align-items: flex-start; flex-direction: column; }
+        .ad { margin: 14px auto; border-radius: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <div><strong>Living Pages Ad</strong><br />Print a copy or save it as a PDF.</div>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <main class="ad">
+      <section class="content">
+        <div class="eyebrow">Living Pages Memoir Workshop</div>
+        <h1>Your memories are a gift. Put them into words.</h1>
+        <p>Four gentle sessions help you turn life stories into a keepsake book for your family.</p>
+      </section>
+      <footer class="bottom">
+        <span class="cta">Try it at your own pace</span>
+        <span class="url">regarino.github.io/memoirs-course</span>
+      </footer>
+    </main>
+  </body>
+</html>

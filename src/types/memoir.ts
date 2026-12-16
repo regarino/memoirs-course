@@ -142,4 +142,5 @@ export type ActiveView =
   | { type: 'chapters' }
   | { type: 'keepsakes' }
   | { type: 'book' }
-  | { type: 'instructor' };
+  | { type: 'instructor' }
+  | { type: 'marketing' };
